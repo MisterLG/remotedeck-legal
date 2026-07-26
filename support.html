@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe &amp; Einrichtung — RemoteDeck</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bars"><span></span><span></span><span></span><span></span></div>
+
+<h1>Hilfe &amp; Einrichtung</h1>
+<p class="tagline">Alles, was nötig ist, damit dein iPhone deinen Rechner erreicht.</p>
+
+<h2>Einrichtung</h2>
+
+<h3>1. Add-on installieren</h3>
+<p>
+    Anki muss von außen ansprechbar sein. Dafür sorgt das kostenlose Add-on AnkiConnect.
+</p>
+<ol>
+    <li>In Anki: <strong>Extras → Add-ons</strong></li>
+    <li><strong>Erweiterungen herunterladen …</strong></li>
+    <li>Code eingeben: <code>2055492159</code></li>
+    <li>Bestätigen, dann Anki <strong>komplett beenden und neu starten</strong></li>
+</ol>
+
+<h3>2. Zugriff freigeben</h3>
+<p>
+    Ab Werk lässt AnkiConnect nur den Rechner selbst durch. Damit dein iPhone
+    durchkommt, muss die Bindungsadresse geändert werden.
+</p>
+<ol>
+    <li>Wieder <strong>Extras → Add-ons</strong>, dort <strong>AnkiConnect</strong>
+        auswählen und rechts auf <strong>Konfiguration</strong></li>
+    <li>Bei <code>webBindAddress</code> eintragen: <code>0.0.0.0</code></li>
+    <li>Mit OK bestätigen und Anki neu starten</li>
+</ol>
+
+<h3>3. Verbinden</h3>
+<p>
+    In RemoteDeck die Adresse deines Rechners eintragen oder die automatische Suche
+    verwenden. Die Adresse findest du am Mac unter
+    <em>Systemeinstellungen → WLAN → Details</em>, unter Windows mit dem Befehl
+    <code>ipconfig</code>.
+</p>
+
+<h2>Wenn die Verbindung nicht klappt</h2>
+
+<div class="card">
+    <h3>Die Firewall blockiert Anki</h3>
+    <p>
+        Die häufigste stille Ursache. Beim ersten Start nach der Freigabe fragt macOS,
+        ob Anki eingehende Verbindungen annehmen darf. Wer hier ablehnt, sucht den
+        Fehler anschließend vergeblich in Anki — die Konfiguration sieht ja korrekt aus.
+    </p>
+    <p>
+        Zu ändern unter <em>Systemeinstellungen → Netzwerk → Firewall → Optionen …</em>.
+        Dort steht ein Eintrag für Ankis Python; er muss auf
+        <em>Eingehende Verbindungen erlauben</em> stehen.
+    </p>
+    <p class="meta">
+        Verwirrend dabei: Auf dem Rechner selbst funktioniert alles weiter, weil die
+        Firewall lokale Zugriffe nicht filtert. Nur andere Geräte kommen nicht durch.
+    </p>
+</div>
+
+<div class="card">
+    <h3>Das iPhone darf nicht ins lokale Netz</h3>
+    <p>
+        iOS fragt einmalig, ob RemoteDeck auf Geräte im lokalen Netzwerk zugreifen darf.
+        Wurde das abgelehnt, schlägt danach jede Verbindung fehl — und zwar mit demselben
+        Bild wie ein ausgeschalteter Rechner.
+    </p>
+    <p>
+        Nachträglich zu ändern unter <em>Einstellungen → Datenschutz &amp; Sicherheit →
+        Lokales Netzwerk</em>, dort RemoteDeck einschalten.
+    </p>
+</div>
+
+<div class="card">
+    <h3>Öffentliches WLAN in Uni, Bibliothek oder Café</h3>
+    <p>
+        Solche Netze trennen Geräte üblicherweise voneinander ab. Dann erreichen sich
+        iPhone und Rechner grundsätzlich nicht, unabhängig von jeder Einstellung.
+    </p>
+    <p>
+        Der Ausweg: den <strong>persönlichen Hotspot</strong> des iPhones einschalten und
+        den Rechner dort einwählen. Beide hängen dann im selben privaten Netz, und es
+        funktioniert überall.
+    </p>
+</div>
+
+<div class="card">
+    <h3>Anki reagiert nicht mehr</h3>
+    <p>
+        AnkiConnect verarbeitet Anfragen im Hauptprogramm von Anki. Ist dort ein Fenster
+        offen, das auf eine Eingabe wartet, bleiben alle Anfragen unbeantwortet. Offene
+        Dialoge schließen — im Zweifel Anki neu starten.
+    </p>
+</div>
+
+<h2>Sicherheit in fremden Netzen</h2>
+
+<p>
+    Ohne weitere Maßnahme darf jedes Gerät im selben Netzwerk deiner Anki-Installation
+    Befehle schicken, sobald der Zugriff freigegeben ist. Zu Hause hinter dem eigenen
+    Router ist das unbedenklich. In fremden Netzen solltest du einen Schlüssel setzen:
+</p>
+<ol>
+    <li>In der AnkiConnect-Konfiguration bei <code>apiKey</code> ein selbst gewähltes
+        Passwort eintragen und Anki neu starten</li>
+    <li>Denselben Wert in RemoteDeck unter <em>Einstellungen → Schlüssel</em> eintragen</li>
+</ol>
+<p>
+    Danach werden Anfragen ohne den passenden Schlüssel abgewiesen.
+</p>
+
+<h2>Noch Fragen?</h2>
+<p>
+    Schreib an <a href="mailto:stadien.epsilon.9i@icloud.com">stadien.epsilon.9i@icloud.com</a>.
+    Hilfreich ist, wenn du dazuschreibst, welche Meldung RemoteDeck bei der
+    Verbindungsprüfung anzeigt.
+</p>
+
+<nav class="footer">
+    <a href="index.html">Start</a>
+    <a href="privacy.html">Datenschutz</a>
+    <a href="impressum.html">Impressum</a>
+</nav>
+
+</body>
+</html>
