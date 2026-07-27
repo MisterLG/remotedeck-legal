@@ -15,36 +15,54 @@
 
 <h2>Einrichtung</h2>
 
-<h3>1. Add-on installieren</h3>
 <p>
-    Anki muss von außen ansprechbar sein. Dafür sorgt das kostenlose Add-on AnkiConnect.
+    Es gibt zwei Wege. Der erste ist deutlich kürzer und wird in der App
+    vorgeschlagen; der zweite ist für alle gedacht, die AnkiConnect ohnehin
+    schon für andere Zwecke einsetzen.
 </p>
-<ol>
-    <li>In Anki: <strong>Extras → Add-ons</strong></li>
-    <li><strong>Erweiterungen herunterladen …</strong></li>
-    <li>Code eingeben: <code>2055492159</code></li>
-    <li>Bestätigen, dann Anki <strong>komplett beenden und neu starten</strong></li>
-</ol>
 
-<h3>2. Zugriff freigeben</h3>
-<p>
-    Ab Werk lässt AnkiConnect nur den Rechner selbst durch. Damit dein iPhone
-    durchkommt, muss die Bindungsadresse geändert werden.
-</p>
-<ol>
-    <li>Wieder <strong>Extras → Add-ons</strong>, dort <strong>AnkiConnect</strong>
-        auswählen und rechts auf <strong>Konfiguration</strong></li>
-    <li>Bei <code>webBindAddress</code> eintragen: <code>0.0.0.0</code></li>
-    <li>Mit OK bestätigen und Anki neu starten</li>
-</ol>
+<div class="card">
+    <h3>Empfohlen: RemoteDeck Connect</h3>
+    <ol>
+        <li>
+            <a href="RemoteDeckConnect.ankiaddon" download>Add-on herunterladen</a>
+            (rund 70 KB)
+        </li>
+        <li>In Anki: <strong>Extras → Add-ons → Aus Datei installieren …</strong>,
+            dort die geladene Datei auswählen</li>
+        <li>Anki <strong>komplett beenden und neu starten</strong></li>
+        <li><strong>Extras → RemoteDeck verbinden …</strong> öffnen und den
+            angezeigten Code mit der App scannen</li>
+    </ol>
+    <p class="meta">
+        Mehr ist nicht nötig: Das Add-on stellt sich selbst richtig ein, vergibt
+        automatisch einen Schlüssel und übergibt Adresse, Port und Schlüssel im
+        QR-Code. Es kennt nur die sechs Befehle einer Fernbedienung — Karten
+        aufdecken und bewerten. Löschen oder Auslesen ist nicht vorgesehen.
+    </p>
+</div>
 
-<h3>3. Verbinden</h3>
-<p>
-    In RemoteDeck die Adresse deines Rechners eintragen oder die automatische Suche
-    verwenden. Die Adresse findest du am Mac unter
-    <em>Systemeinstellungen → WLAN → Details</em>, unter Windows mit dem Befehl
-    <code>ipconfig</code>.
-</p>
+<div class="card">
+    <h3>Alternative: AnkiConnect</h3>
+    <ol>
+        <li>In Anki: <strong>Extras → Add-ons → Erweiterungen herunterladen …</strong></li>
+        <li>Code eingeben: <code>2055492159</code>, bestätigen, Anki neu starten</li>
+        <li>Wieder <strong>Extras → Add-ons</strong>, <strong>AnkiConnect</strong>
+            auswählen, rechts auf <strong>Konfiguration</strong></li>
+        <li>Bei <code>webBindAddress</code> eintragen: <code>0.0.0.0</code> —
+            ab Werk steht dort <code>127.0.0.1</code>, was nur den Rechner selbst
+            durchlässt</li>
+        <li>Mit OK bestätigen und Anki erneut neu starten</li>
+        <li>In der App unter <em>Von Hand eintragen</em> die Adresse des Rechners
+            angeben und als Verbindungsart <strong>AnkiConnect</strong> wählen</li>
+    </ol>
+    <p class="meta">
+        Die Adresse findest du am Mac unter
+        <em>Systemeinstellungen → WLAN → Details</em>, unter Windows mit
+        <code>ipconfig</code>. Empfehlenswert ist zusätzlich ein
+        <code>apiKey</code> in derselben Konfiguration — siehe unten.
+    </p>
+</div>
 
 <h2>Wenn die Verbindung nicht klappt</h2>
 
