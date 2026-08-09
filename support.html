@@ -32,13 +32,14 @@
             dort die geladene Datei auswählen</li>
         <li>Anki <strong>komplett beenden und neu starten</strong></li>
         <li><strong>Extras → RemoteDeck verbinden …</strong> öffnen und den
-            angezeigten Code mit der App scannen</li>
+            angezeigten QR-Code mit der App scannen — das ist alles nötig</li>
     </ol>
     <p class="meta">
-        Mehr ist nicht nötig: Das Add-on stellt sich selbst richtig ein, vergibt
-        automatisch einen Schlüssel und übergibt Adresse, Port und Schlüssel im
-        QR-Code. Es kennt nur die sechs Befehle einer Fernbedienung — Karten
-        aufdecken und bewerten. Löschen oder Auslesen ist nicht vorgesehen.
+        Nach dem Scannen verbindet sich die App automatisch, sobald du sie öffnest —
+        der Rechner wird per Bonjour gefunden (dieselbe Technik wie die Keynote-Fernbedienung).
+        Adressen einzutragen ist nicht nötig, und ein Wechsel zwischen WLAN und Hotspot
+        erfordert kein erneutes Koppeln. Das Add-on kennt nur die sechs Befehle einer
+        Fernbedienung — Karten aufdecken und bewerten. Löschen oder Auslesen ist nicht vorgesehen.
     </p>
 </div>
 
@@ -53,7 +54,8 @@
             ab Werk steht dort <code>127.0.0.1</code>, was nur den Rechner selbst
             durchlässt</li>
         <li>Mit OK bestätigen und Anki erneut neu starten</li>
-        <li>In der App unter <em>Von Hand eintragen</em> die Adresse des Rechners
+        <li><strong>Nur, falls die automatische Erkennung nicht funktioniert:</strong>
+            In der App unter <em>Von Hand eintragen</em> die Adresse des Rechners
             angeben und als Verbindungsart <strong>AnkiConnect</strong> wählen</li>
     </ol>
     <p class="meta">
@@ -106,7 +108,8 @@
     <p>
         Der Ausweg: den <strong>persönlichen Hotspot</strong> des iPhones einschalten und
         den Rechner dort einwählen. Beide hängen dann im selben privaten Netz, und es
-        funktioniert überall.
+        funktioniert überall — ohne dass du erneut koppeln musst. Die beim Setup einmalig
+        ausgetauschte Sicherheit bleibt bestehen.
     </p>
 </div>
 
@@ -116,6 +119,23 @@
         AnkiConnect verarbeitet Anfragen im Hauptprogramm von Anki. Ist dort ein Fenster
         offen, das auf eine Eingabe wartet, bleiben alle Anfragen unbeantwortet. Offene
         Dialoge schließen — im Zweifel Anki neu starten.
+    </p>
+</div>
+
+<div class="card">
+    <h3>Rechner wird nicht gefunden</h3>
+    <p>
+        Falls die App den Mac beim Öffnen nicht automatisch findet:
+    </p>
+    <ol>
+        <li><strong>Anki neu starten</strong> — das meldet den Dienst im lokalen Netz neu an</li>
+        <li>Beide Geräte kurz in den Flugmodus schalten und zurück — das aktualisiert die Netzwerk-Verbindungen</li>
+        <li>Überprüfe in der App unter <em>Einstellungen → Letzter Verbindungsversuch</em>,
+            welche Verbindungswege probiert wurden</li>
+    </ol>
+    <p class="meta">
+        Bei Support-Anfragen hilft es sehr, den Text unter <em>Letzter Verbindungsversuch</em>
+        in die Mail zu kopieren — er zeigt, wo es geklemmt hat.
     </p>
 </div>
 
@@ -138,8 +158,9 @@
 <h2>Noch Fragen?</h2>
 <p>
     Schreib an <a href="mailto:stadien.epsilon.9i@icloud.com">stadien.epsilon.9i@icloud.com</a>.
-    Hilfreich ist, wenn du dazuschreibst, welche Meldung RemoteDeck bei der
-    Verbindungsprüfung anzeigt.
+    Bei Verbindungsproblemen hilft es sehr, wenn du den Text unter
+    <em>Einstellungen → Letzter Verbindungsversuch</em> in deine E-Mail kopierst —
+    darin sieht man genau, welche Verbindungswege die App versucht hat und wo es klemmt.
 </p>
 
 <nav class="footer">
