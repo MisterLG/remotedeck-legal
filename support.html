@@ -13,16 +13,17 @@
 <h1>Hilfe &amp; Einrichtung</h1>
 <p class="tagline">Alles, was nötig ist, damit dein iPhone deinen Rechner erreicht.</p>
 
-<h2>Einrichtung</h2>
+<h2 id="einrichtung">Einrichtung</h2>
 
 <p>
-    Es gibt zwei Wege. Der erste ist deutlich kürzer und wird in der App
-    vorgeschlagen; der zweite ist für alle gedacht, die AnkiConnect ohnehin
-    schon für andere Zwecke einsetzen.
+    Ein Schritt ist nötig, einer lohnt sich. Das <strong>Add-on</strong> braucht
+    jeder — ohne das gibt es in Anki nichts, womit das iPhone sprechen könnte.
+    Die <strong>Brücke</strong> ist freiwillig, aber sie ist der Unterschied
+    zwischen „läuft zu Hause“ und „läuft überall“.
 </p>
 
 <div class="card">
-    <h3>Empfohlen: RemoteDeck Connect</h3>
+    <h3>Schritt 1: Add-on installieren</h3>
     <ol>
         <li>
             <a href="RemoteDeckConnect.ankiaddon" download>Add-on herunterladen</a>
@@ -37,14 +38,55 @@
     <p class="meta">
         Nach dem Scannen verbindet sich die App automatisch, sobald du sie öffnest —
         der Rechner wird per Bonjour gefunden (dieselbe Technik wie die Keynote-Fernbedienung).
-        Adressen einzutragen ist nicht nötig, und ein Wechsel zwischen WLAN und Hotspot
-        erfordert kein erneutes Koppeln. Das Add-on kennt nur die sechs Befehle einer
-        Fernbedienung — Karten aufdecken und bewerten. Löschen oder Auslesen ist nicht vorgesehen.
+        Adressen einzutragen ist nicht nötig, und der Code gilt weiter, wenn du das
+        Netz wechselst. Das Add-on kann genau das, was eine Fernbedienung braucht:
+        Stapel öffnen, aufdecken, bewerten, zurücknehmen. Karteninhalte werden nie
+        übertragen, Löschen oder Ändern ist gar nicht vorgesehen.
     </p>
 </div>
 
 <div class="card">
-    <h3>Alternative: AnkiConnect</h3>
+    <h3>Schritt 2 (empfohlen): Die Brücke für unterwegs</h3>
+    <p>
+        Uni-, Bibliotheks- und Café-Netze schotten die Geräte darin üblicherweise
+        gegeneinander ab. Dann erreichen sich iPhone und Rechner grundsätzlich
+        nicht — unabhängig von jeder Einstellung, und ohne dass man es einer der
+        beiden Seiten ansehen könnte. <strong>RemoteDeck Bridge</strong> geht
+        diesem Problem aus dem Weg, indem sie Bluetooth statt des Netzwerks nutzt.
+    </p>
+    <ol>
+        <li>
+            <a href="RemoteDeckBridge.dmg" download>RemoteDeck Bridge herunterladen</a>
+            (rund 65 KB, macOS 13 oder neuer)
+        </li>
+        <li>Das geladene Abbild öffnen und das Programm in den Ordner
+            <strong>Programme</strong> ziehen</li>
+        <li>Starten — beim ersten Mal fragt macOS nach Bluetooth, das muss
+            erlaubt werden</li>
+    </ol>
+    <p class="meta">
+        Danach liegt ein kleines Symbol in der Menüleiste; ein Klick darauf zeigt,
+        ob gerade ein iPhone verbunden ist. Das Programm hat kein Fenster und muss
+        nicht bedient werden. Es ist von Apple signiert und beglaubigt, es erscheint
+        also keine Sicherheitswarnung.
+    </p>
+    <p class="meta">
+        <strong>Warum ein eigenes Programm?</strong> Anki selbst darf unter macOS
+        nicht an Bluetooth — dafür fehlt seiner Programmfassung die nötige
+        Kennzeichnung, und das lässt sich von außen nicht nachrüsten. Die Brücke
+        reicht die Befehle deshalb an Anki weiter, statt sie selbst auszuführen.
+    </p>
+</div>
+
+<div class="card">
+    <h3>Alternative zu Schritt 1: AnkiConnect</h3>
+    <p>
+        Nur für alle, die AnkiConnect ohnehin schon für andere Zwecke einsetzen.
+        Der Weg ist länger, weil AnkiConnect ein Allzweckwerkzeug ist und erst
+        zurechtgestellt werden muss. Zwei Einschränkungen: Die Brücke arbeitet
+        nicht damit zusammen, und das iPhone kann dem Rechner nicht folgen —
+        AnkiConnect verrät nicht, welcher Bildschirm dort gerade offen ist.
+    </p>
     <ol>
         <li>In Anki: <strong>Extras → Add-ons → Erweiterungen herunterladen …</strong></li>
         <li>Code eingeben: <code>2055492159</code>, bestätigen, Anki neu starten</li>
@@ -106,10 +148,16 @@
         iPhone und Rechner grundsätzlich nicht, unabhängig von jeder Einstellung.
     </p>
     <p>
-        Der Ausweg: den <strong>persönlichen Hotspot</strong> des iPhones einschalten und
-        den Rechner dort einwählen. Beide hängen dann im selben privaten Netz, und es
-        funktioniert überall — ohne dass du erneut koppeln musst. Die beim Setup einmalig
-        ausgetauschte Sicherheit bleibt bestehen.
+        Der zuverlässige Ausweg ist die <a href="#einrichtung">Brücke</a> weiter oben:
+        Sie nutzt Bluetooth und ist auf das Netz gar nicht angewiesen. Einmal
+        installiert, greift sie von selbst, sobald das WLAN nicht trägt — du musst
+        nichts umschalten.
+    </p>
+    <p class="meta">
+        Der <strong>persönliche Hotspot</strong> klingt naheliegend, ist in der Praxis
+        aber unzuverlässig: Je nach Mobilfunkanbieter und Einstellung schottet auch er
+        die verbundenen Geräte gegeneinander ab, und ob er es tut, sieht man ihm nicht an.
+        Als Notlösung kann man ihn versuchen — verlassen sollte man sich nicht darauf.
     </p>
 </div>
 
@@ -132,6 +180,8 @@
         <li>Beide Geräte kurz in den Flugmodus schalten und zurück — das aktualisiert die Netzwerk-Verbindungen</li>
         <li>Überprüfe in der App unter <em>Einstellungen → Letzter Verbindungsversuch</em>,
             welche Verbindungswege probiert wurden</li>
+        <li>Hilft alles nichts, liegt es fast immer am Netz selbst. Dann ist die
+            <a href="#einrichtung">Brücke</a> die Lösung — sie umgeht es komplett.</li>
     </ol>
     <p class="meta">
         Bei Support-Anfragen hilft es sehr, den Text unter <em>Letzter Verbindungsversuch</em>
@@ -142,17 +192,25 @@
 <h2>Sicherheit in fremden Netzen</h2>
 
 <p>
-    Ohne weitere Maßnahme darf jedes Gerät im selben Netzwerk deiner Anki-Installation
-    Befehle schicken, sobald der Zugriff freigegeben ist. Zu Hause hinter dem eigenen
-    Router ist das unbedenklich. In fremden Netzen solltest du einen Schlüssel setzen:
+    <strong>Mit RemoteDeck Connect ist nichts zu tun.</strong> Das Add-on erzeugt beim
+    ersten Start selbst einen zufälligen Schlüssel und weist jede Anfrage ab, die ihn
+    nicht mitbringt. Einen ungeschützten Betrieb gibt es nicht, auch nicht versehentlich.
+    Der Schlüssel steckt im QR-Code — deshalb ist Scannen der ganze Vorgang.
+</p>
+<p>
+    <strong>Mit AnkiConnect musst du selbst ran.</strong> Ab Werk nimmt es Befehle von
+    jedem Gerät im selben Netz entgegen, und es kann erheblich mehr als Karten bewerten.
+    Zu Hause hinter dem eigenen Router ist das vertretbar; in fremden Netzen solltest du
+    einen Schlüssel setzen:
 </p>
 <ol>
     <li>In der AnkiConnect-Konfiguration bei <code>apiKey</code> ein selbst gewähltes
         Passwort eintragen und Anki neu starten</li>
     <li>Denselben Wert in RemoteDeck unter <em>Einstellungen → Schlüssel</em> eintragen</li>
 </ol>
-<p>
-    Danach werden Anfragen ohne den passenden Schlüssel abgewiesen.
+<p class="meta">
+    Über die Brücke stellt sich die Frage ohnehin nicht: Bluetooth verbindet die beiden
+    Geräte direkt miteinander, ein fremdes Netz ist daran gar nicht beteiligt.
 </p>
 
 <h2>Noch Fragen?</h2>
