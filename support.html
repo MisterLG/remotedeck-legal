@@ -11,15 +11,14 @@
 <div class="bars"><span></span><span></span><span></span><span></span></div>
 
 <h1>Hilfe &amp; Einrichtung</h1>
-<p class="tagline">Alles, was nötig ist, damit dein iPhone deinen Rechner erreicht.</p>
+<p class="tagline">Damit dein iPhone deinen Rechner erreicht.</p>
 
 <h2 id="einrichtung">Einrichtung</h2>
 
 <p>
-    Ein Schritt ist nötig, einer lohnt sich. Das <strong>Add-on</strong> braucht
-    jeder — ohne das gibt es in Anki nichts, womit das iPhone sprechen könnte.
-    Die <strong>Brücke</strong> ist freiwillig, aber sie ist der Unterschied
-    zwischen „läuft zu Hause“ und „läuft überall“.
+    Schritt 1 ist Pflicht, Schritt 2 lohnt sich. Ohne das Add-on hat Anki nichts,
+    womit dein iPhone reden kann. Die Bridge ist optional, aber der Unterschied
+    zwischen "läuft zu Hause" und "läuft überall".
 </p>
 
 <div class="card">
@@ -36,12 +35,9 @@
             angezeigten QR-Code mit der App scannen — das ist alles nötig</li>
     </ol>
     <p class="meta">
-        Nach dem Scannen verbindet sich die App automatisch, sobald du sie öffnest —
-        der Rechner wird per Bonjour gefunden (dieselbe Technik wie die Keynote-Fernbedienung).
-        Adressen einzutragen ist nicht nötig, und der Code gilt weiter, wenn du das
-        Netz wechselst. Das Add-on kann genau das, was eine Fernbedienung braucht:
-        Stapel öffnen, aufdecken, bewerten, zurücknehmen. Karteninhalte werden nie
-        übertragen, Löschen oder Ändern ist gar nicht vorgesehen.
+        Danach verbindet sich die App von selbst, jedes Mal. Keine Adresse
+        einzutragen, der Code gilt auch nach einem Netzwechsel. Das Add-on kann nur
+        aufdecken, bewerten, zurücknehmen — löschen oder ändern nicht.
     </p>
 </div>
 
@@ -63,52 +59,42 @@
 </div>
 
 <div class="card">
-    <h3>Unter Windows: was anders ist</h3>
-    <p>
-        Das Add-on läuft unter Windows, zwei Bequemlichkeiten fehlen dort aber:
-    </p>
+    <h3>Unter Windows</h3>
+    <p>Das Add-on läuft auch dort. Zwei Dinge fehlen:</p>
     <ul>
-        <li><strong>Keine automatische Erkennung.</strong> Die Anmeldung im Netz nutzt
-            ein Bordmittel, das nur macOS mitbringt. Die App verwendet stattdessen die
-            Adresse aus dem QR-Code und sucht das Netz ab, wenn sie nicht mehr stimmt.
-            Das dauert etwas länger und findet den Rechner nur im selben Netzabschnitt.</li>
-        <li><strong>Keine Brücke.</strong> „RemoteDeck Bridge“ gibt es nur für macOS.
-            In Netzen, die Geräte voneinander abschotten, lässt sich ein
-            Windows-Rechner deshalb nicht erreichen.</li>
+        <li><strong>Keine automatische Erkennung.</strong> Die App sucht dann selbst
+            im Netz — dauert etwas länger.</li>
+        <li><strong>Keine Bridge.</strong> Gibt's nur für macOS.</li>
     </ul>
     <p class="meta">
-        Im heimischen WLAN funktioniert alles wie beschrieben — die Unterschiede
-        betreffen den Betrieb unterwegs.
+        Im heimischen WLAN merkst du davon nichts. Der Unterschied zeigt sich nur
+        unterwegs.
     </p>
 </div>
 
 <div class="card">
     <h3>Alternative zu Schritt 1: AnkiConnect</h3>
     <p>
-        Nur für alle, die AnkiConnect ohnehin schon für andere Zwecke einsetzen.
-        Der Weg ist länger, weil AnkiConnect ein Allzweckwerkzeug ist und erst
-        zurechtgestellt werden muss. Zwei Einschränkungen: Die Brücke arbeitet
-        nicht damit zusammen, und das iPhone kann dem Rechner nicht folgen —
-        AnkiConnect verrät nicht, welcher Bildschirm dort gerade offen ist.
+        Nur wenn du AnkiConnect ohnehin schon nutzt. Länger einzurichten, und zwei
+        Nachteile: keine Bridge, und das iPhone merkt nicht, was gerade am Rechner
+        passiert.
     </p>
     <ol>
         <li>In Anki: <strong>Extras → Add-ons → Erweiterungen herunterladen …</strong></li>
         <li>Code eingeben: <code>2055492159</code>, bestätigen, Anki neu starten</li>
         <li>Wieder <strong>Extras → Add-ons</strong>, <strong>AnkiConnect</strong>
             auswählen, rechts auf <strong>Konfiguration</strong></li>
-        <li>Bei <code>webBindAddress</code> eintragen: <code>0.0.0.0</code> —
-            ab Werk steht dort <code>127.0.0.1</code>, was nur den Rechner selbst
-            durchlässt</li>
-        <li>Mit OK bestätigen und Anki erneut neu starten</li>
-        <li><strong>Nur, falls die automatische Erkennung nicht funktioniert:</strong>
-            In der App unter <em>Von Hand eintragen</em> die Adresse des Rechners
-            angeben und als Verbindungsart <strong>AnkiConnect</strong> wählen</li>
+        <li>Bei <code>webBindAddress</code> eintragen: <code>0.0.0.0</code>
+            (steht ab Werk auf <code>127.0.0.1</code>)</li>
+        <li>Mit OK bestätigen, Anki neu starten</li>
+        <li>Findet die App den Rechner nicht: in der App unter
+            <em>Von Hand eintragen</em> die Adresse eintippen, Verbindungsart
+            <strong>AnkiConnect</strong> wählen</li>
     </ol>
     <p class="meta">
-        Die Adresse findest du am Mac unter
-        <em>Systemeinstellungen → WLAN → Details</em>, unter Windows mit
-        <code>ipconfig</code>. Empfehlenswert ist zusätzlich ein
-        <code>apiKey</code> in derselben Konfiguration — siehe unten.
+        Adresse findest du am Mac unter <em>Systemeinstellungen → WLAN → Details</em>,
+        unter Windows mit <code>ipconfig</code>. Ein <code>apiKey</code> ist empfehlenswert
+        — siehe unten.
     </p>
 </div>
 
@@ -117,131 +103,115 @@
 <div class="card">
     <h3>Die Firewall blockiert Anki</h3>
     <p>
-        Die häufigste stille Ursache. Beim ersten Start nach der Freigabe fragt macOS,
-        ob Anki eingehende Verbindungen annehmen darf. Wer hier ablehnt, sucht den
-        Fehler anschließend vergeblich in Anki — die Konfiguration sieht ja korrekt aus.
+        Der häufigste Grund. macOS fragt beim ersten Verbindungsversuch, ob Anki
+        Verbindungen annehmen darf. Wer ablehnt, findet den Fehler danach nirgends —
+        die Einstellungen sehen ja richtig aus.
     </p>
     <p>
-        Zu ändern unter <em>Systemeinstellungen → Netzwerk → Firewall → Optionen …</em>.
-        Dort steht ein Eintrag für Ankis Python; er muss auf
-        <em>Eingehende Verbindungen erlauben</em> stehen.
+        Ändern unter <em>Systemeinstellungen → Netzwerk → Firewall → Optionen</em>.
+        Ankis Eintrag muss auf <em>Eingehende Verbindungen erlauben</em> stehen.
     </p>
     <p class="meta">
-        Verwirrend dabei: Auf dem Rechner selbst funktioniert alles weiter, weil die
-        Firewall lokale Zugriffe nicht filtert. Nur andere Geräte kommen nicht durch.
+        Am Rechner selbst merkt man nichts davon — nur andere Geräte kommen nicht durch.
     </p>
 </div>
 
 <div class="card">
     <h3>Das iPhone darf nicht ins lokale Netz</h3>
     <p>
-        iOS fragt einmalig, ob RemoteDeck auf Geräte im lokalen Netzwerk zugreifen darf.
-        Wurde das abgelehnt, schlägt danach jede Verbindung fehl — und zwar mit demselben
-        Bild wie ein ausgeschalteter Rechner.
+        iOS fragt einmal, ob RemoteDeck ins lokale Netzwerk darf. Bei Ablehnung
+        schlägt jede Verbindung fehl — sieht aus wie ein ausgeschalteter Rechner.
     </p>
     <p>
-        Nachträglich zu ändern unter <em>Einstellungen → Datenschutz &amp; Sicherheit →
-        Lokales Netzwerk</em>, dort RemoteDeck einschalten.
+        Ändern unter <em>Einstellungen → Datenschutz &amp; Sicherheit → Lokales
+        Netzwerk</em>, RemoteDeck einschalten.
     </p>
 </div>
 
 <div class="card">
     <h3>Öffentliches WLAN in Uni, Bibliothek oder Café</h3>
     <p>
-        Solche Netze trennen Geräte üblicherweise voneinander ab. Dann erreichen sich
-        iPhone und Rechner grundsätzlich nicht, unabhängig von jeder Einstellung.
+        Solche Netze trennen Geräte oft voneinander. Dann finden iPhone und Rechner
+        sich nicht, egal wie du alles eingestellt hast.
     </p>
     <p>
-        Der zuverlässige Ausweg ist die <a href="#einrichtung">Brücke</a> weiter oben:
-        Sie nutzt Bluetooth und ist auf das Netz gar nicht angewiesen. Einmal
-        installiert, greift sie von selbst, sobald das WLAN nicht trägt — du musst
-        nichts umschalten.
+        Zuverlässige Lösung: die <a href="#einrichtung">Bridge</a> weiter oben. Läuft
+        über Bluetooth statt WLAN, springt automatisch ein.
     </p>
     <p class="meta">
-        Der <strong>persönliche Hotspot</strong> klingt naheliegend, ist in der Praxis
-        aber unzuverlässig: Je nach Mobilfunkanbieter und Einstellung schottet auch er
-        die verbundenen Geräte gegeneinander ab, und ob er es tut, sieht man ihm nicht an.
-        Als Notlösung kann man ihn versuchen — verlassen sollte man sich nicht darauf.
+        Der <strong>persönliche Hotspot</strong> hilft oft nicht — viele Mobilfunkanbieter
+        trennen die Geräte auch dort. Als Notlösung versuchen, aber nicht verlassen.
     </p>
 </div>
 
 <div class="card">
     <h3>Anki reagiert nicht mehr</h3>
     <p>
-        AnkiConnect verarbeitet Anfragen im Hauptprogramm von Anki. Ist dort ein Fenster
-        offen, das auf eine Eingabe wartet, bleiben alle Anfragen unbeantwortet. Offene
-        Dialoge schließen — im Zweifel Anki neu starten.
+        Meist ein offenes Fenster in Anki, das auf Eingabe wartet. Dialoge schließen,
+        im Zweifel Anki neu starten.
     </p>
 </div>
 
 <div class="card">
     <h3>Rechner wird nicht gefunden</h3>
-    <p>
-        Falls die App den Mac beim Öffnen nicht automatisch findet:
-    </p>
     <ol>
-        <li><strong>Anki neu starten</strong> — das meldet den Dienst im lokalen Netz neu an</li>
-        <li>Beide Geräte kurz in den Flugmodus schalten und zurück — das aktualisiert die Netzwerk-Verbindungen</li>
-        <li>Überprüfe in der App unter <em>Einstellungen → Letzter Verbindungsversuch</em>,
-            welche Verbindungswege probiert wurden</li>
-        <li>Hilft alles nichts, liegt es fast immer am Netz selbst. Dann ist die
-            <a href="#einrichtung">Brücke</a> die Lösung — sie umgeht es komplett.</li>
+        <li>Anki neu starten</li>
+        <li>Beide Geräte kurz in den Flugmodus, dann zurück</li>
+        <li>In der App unter <em>Einstellungen → Letzter Verbindungsversuch</em> nachsehen,
+            was probiert wurde</li>
+        <li>Hilft nichts, liegt's am Netz — dann hilft die <a href="#einrichtung">Bridge</a></li>
     </ol>
     <p class="meta">
-        Bei Support-Anfragen hilft es sehr, den Text unter <em>Letzter Verbindungsversuch</em>
-        in die Mail zu kopieren — er zeigt, wo es geklemmt hat.
+        Für Support-Anfragen: Text unter <em>Letzter Verbindungsversuch</em> kopieren
+        und mitschicken.
     </p>
 </div>
 
 <h2>Sicherheit in fremden Netzen</h2>
 
 <p>
-    <strong>Mit RemoteDeck Connect ist nichts zu tun.</strong> Das Add-on erzeugt beim
-    ersten Start selbst einen zufälligen Schlüssel und weist jede Anfrage ab, die ihn
-    nicht mitbringt. Einen ungeschützten Betrieb gibt es nicht, auch nicht versehentlich.
-    Der Schlüssel steckt im QR-Code — deshalb ist Scannen der ganze Vorgang.
+    <strong>Mit RemoteDeck Connect musst du nichts tun.</strong> Das Add-on erzeugt
+    selbst einen Schlüssel und weist alles andere ab. Der Schlüssel steckt im
+    QR-Code, Scannen reicht.
 </p>
 <p>
-    <strong>Mit AnkiConnect musst du selbst ran.</strong> Ab Werk nimmt es Befehle von
-    jedem Gerät im selben Netz entgegen, und es kann erheblich mehr als Karten bewerten.
-    Zu Hause hinter dem eigenen Router ist das vertretbar; in fremden Netzen solltest du
-    einen Schlüssel setzen:
+    <strong>Mit AnkiConnect schon.</strong> Es nimmt sonst Befehle von jedem Gerät
+    im Netz an. Zu Hause unproblematisch, unterwegs solltest du einen Schlüssel
+    setzen:
 </p>
 <ol>
-    <li>In der AnkiConnect-Konfiguration bei <code>apiKey</code> ein selbst gewähltes
-        Passwort eintragen und Anki neu starten</li>
-    <li>Denselben Wert in RemoteDeck unter <em>Einstellungen → Schlüssel</em> eintragen</li>
+    <li>In AnkiConnect bei <code>apiKey</code> ein Passwort eintragen, Anki neu
+        starten</li>
+    <li>Denselben Wert in RemoteDeck unter <em>Einstellungen → Schlüssel</em>
+        eintragen</li>
 </ol>
 <p class="meta">
-    Über die Brücke stellt sich die Frage ohnehin nicht: Bluetooth verbindet die beiden
-    Geräte direkt miteinander, ein fremdes Netz ist daran gar nicht beteiligt.
+    Über die Bridge stellt sich die Frage nicht — Bluetooth verbindet direkt, ohne
+    Netz dazwischen.
 </p>
 
 <h2>Quelltext und Lizenz</h2>
 <p>
-    Add-on und Brücke sind freie Software unter der
-    <a href="LICENSE">GNU Affero General Public License, Fassung 3</a> — derselben
-    Lizenz, unter der auch Anki selbst steht. Der vollständige Quelltext beider
-    Programme liegt offen:
+    Add-on und Bridge sind freie Software, Lizenz
+    <a href="LICENSE">AGPL-3.0</a> — dieselbe wie Anki. Quelltext:
 </p>
 <ul>
-    <li><a href="https://github.com/MisterLG/remotedeck-legal/tree/main/source/anki-addon">Quelltext
-        des Add-ons</a> (Python)</li>
-    <li><a href="https://github.com/MisterLG/remotedeck-legal/tree/main/source/mac-bridge">Quelltext
-        der Brücke</a> (Swift)</li>
+    <li><a href="https://github.com/MisterLG/remotedeck-legal/tree/main/source/anki-addon">Add-on</a>
+        (Python)</li>
+    <li><a href="https://github.com/MisterLG/remotedeck-legal/tree/main/source/mac-bridge">Bridge</a>
+        (Swift)</li>
 </ul>
 <p class="meta">
-    Der QR-Code im Kopplungsfenster wird mit
+    QR-Codes erzeugt mit
     <a href="https://github.com/MisterLG/remotedeck-legal/blob/main/source/anki-addon/vendor/segno/LICENSE">segno</a>
-    erzeugt (BSD-Lizenz, © Lars Heuer).
+    (BSD, © Lars Heuer).
 </p>
 
 <h2>Noch Fragen?</h2>
 <p>
     Schreib an <a href="mailto:stadien.epsilon.9i@icloud.com">stadien.epsilon.9i@icloud.com</a>.
-    Bei Verbindungsproblemen hilft es sehr, wenn du den Text unter
-    <em>Einstellungen → Letzter Verbindungsversuch</em> in deine E-Mail kopierst —
-    darin sieht man genau, welche Verbindungswege die App versucht hat und wo es klemmt.
+    Bei Verbindungsproblemen hilft der Text unter <em>Einstellungen → Letzter
+    Verbindungsversuch</em> — einfach mitschicken.
 </p>
 
 <nav class="footer">
