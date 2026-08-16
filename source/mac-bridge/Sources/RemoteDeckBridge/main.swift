@@ -1,0 +1,78 @@
+// RemoteDeck Bridge — Bluetooth-Brücke zwischen iPhone und Anki
+// Copyright (C) 2026 Lukas Gatzen
+//
+// Freie Software unter der GNU Affero General Public License, Fassung 3 oder
+// später. Es gibt keine Gewährleistung. Der Lizenztext liegt als LICENSE bei
+// und unter <https://www.gnu.org/licenses/>.
+
+import AppKit
+
+/// RemoteDeck Bridge — sitzt in der Menüleiste und verbindet Anki per
+/// Bluetooth mit dem iPhone.
+///
+/// Bewusst ein Programm ohne Fenster: Es hat genau eine Aufgabe und soll nicht
+/// im Weg stehen. Das Symbol in der Menüleiste zeigt den Zustand; mehr braucht
+/// es im Alltag nicht.
+final class AppDelegate: NSObject, NSApplicationDelegate {
+
+    private var statusItem: NSStatusItem?
+    private let bridge = Bridge()
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        setUpMenu()
+
+        bridge.onStatusChange = { [weak self] status in
+            DispatchQueue.main.async { self?.render(status) }
+        }
+        bridge.start()
+        render(bridge.status)
+    }
+
+    private func setUpMenu() {
+        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        item.button?.image = NSImage(systemSymbolName: "rectangle.on.rectangle.angled",
+                                     accessibilityDescription: "RemoteDeck")
+
+        let menu = NSMenu()
+        menu.addItem(NSMenuItem(title: "RemoteDeck Bridge", action: nil, keyEquivalent: ""))
+        menu.addItem(.separator())
+        menu.addItem(NSMenuItem(title: "Zustand wird geprüft …", action: nil, keyEquivalent: ""))
+        menu.addItem(.separator())
+        menu.addItem(NSMenuItem(title: "Hilfe im Netz …",
+                                action: #selector(openHelp), keyEquivalent: ""))
+        menu.addItem(NSMenuItem(title: "Beenden",
+                                action: #selector(NSApplication.terminate(_:)),
+                                keyEquivalent: "q"))
+        menu.items.forEach { $0.target = self }
+        item.menu = menu
+        statusItem = item
+    }
+
+    /// Der Zustand steht als Menüeintrag, nicht als Fenster — man schaut nur
+    /// hin, wenn etwas klemmt.
+    private func render(_ status: Bridge.Status) {
+        statusItem?.menu?.item(at: 2)?.title = status.text
+
+        let symbol: String
+        switch status {
+        case .connected:    symbol = "rectangle.on.rectangle.angled.fill"
+        case .advertising:  symbol = "rectangle.on.rectangle.angled"
+        default:            symbol = "exclamationmark.triangle"
+        }
+        statusItem?.button?.image = NSImage(systemSymbolName: symbol,
+                                            accessibilityDescription: status.text)
+    }
+
+    @objc private func openHelp() {
+        guard let url = URL(string: "https://misterlg.github.io/remotedeck-legal/support.html")
+        else { return }
+        NSWorkspace.shared.open(url)
+    }
+}
+
+let app = NSApplication.shared
+let delegate = AppDelegate()
+app.delegate = delegate
+// Kein Dock-Symbol: Das Programm lebt in der Menüleiste.
+app.setActivationPolicy(.accessory)
+app.run()

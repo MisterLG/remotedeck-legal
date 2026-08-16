@@ -79,6 +79,26 @@
 </div>
 
 <div class="card">
+    <h3>Unter Windows: was anders ist</h3>
+    <p>
+        Das Add-on läuft unter Windows, zwei Bequemlichkeiten fehlen dort aber:
+    </p>
+    <ul>
+        <li><strong>Keine automatische Erkennung.</strong> Die Anmeldung im Netz nutzt
+            ein Bordmittel, das nur macOS mitbringt. Die App verwendet stattdessen die
+            Adresse aus dem QR-Code und sucht das Netz ab, wenn sie nicht mehr stimmt.
+            Das dauert etwas länger und findet den Rechner nur im selben Netzabschnitt.</li>
+        <li><strong>Keine Brücke.</strong> „RemoteDeck Bridge“ gibt es nur für macOS.
+            In Netzen, die Geräte voneinander abschotten, lässt sich ein
+            Windows-Rechner deshalb nicht erreichen.</li>
+    </ul>
+    <p class="meta">
+        Im heimischen WLAN funktioniert alles wie beschrieben — die Unterschiede
+        betreffen den Betrieb unterwegs.
+    </p>
+</div>
+
+<div class="card">
     <h3>Alternative zu Schritt 1: AnkiConnect</h3>
     <p>
         Nur für alle, die AnkiConnect ohnehin schon für andere Zwecke einsetzen.
@@ -211,6 +231,25 @@
 <p class="meta">
     Über die Brücke stellt sich die Frage ohnehin nicht: Bluetooth verbindet die beiden
     Geräte direkt miteinander, ein fremdes Netz ist daran gar nicht beteiligt.
+</p>
+
+<h2>Quelltext und Lizenz</h2>
+<p>
+    Add-on und Brücke sind freie Software unter der
+    <a href="LICENSE">GNU Affero General Public License, Fassung 3</a> — derselben
+    Lizenz, unter der auch Anki selbst steht. Der vollständige Quelltext beider
+    Programme liegt offen:
+</p>
+<ul>
+    <li><a href="https://github.com/MisterLG/remotedeck-legal/tree/main/source/anki-addon">Quelltext
+        des Add-ons</a> (Python)</li>
+    <li><a href="https://github.com/MisterLG/remotedeck-legal/tree/main/source/mac-bridge">Quelltext
+        der Brücke</a> (Swift)</li>
+</ul>
+<p class="meta">
+    Der QR-Code im Kopplungsfenster wird mit
+    <a href="https://github.com/MisterLG/remotedeck-legal/blob/main/source/anki-addon/vendor/segno/LICENSE">segno</a>
+    erzeugt (BSD-Lizenz, © Lars Heuer).
 </p>
 
 <h2>Noch Fragen?</h2>

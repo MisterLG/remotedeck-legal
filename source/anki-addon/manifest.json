@@ -1,0 +1,8 @@
+{
+  "package": "remotedeck_connect",
+  "name": "RemoteDeck Connect",
+  "mod": 0,
+  "conflicts": [],
+  "homepage": "https://misterlg.github.io/remotedeck-legal/",
+  "license": "AGPL-3.0-or-later"
+}
