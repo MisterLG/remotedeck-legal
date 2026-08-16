@@ -11,73 +11,61 @@
 <div class="bars"><span></span><span></span><span></span><span></span></div>
 
 <h1>Hilfe &amp; Einrichtung</h1>
-<p class="tagline">Damit dein iPhone deinen Rechner erreicht.</p>
+<p class="tagline">Einrichtung, Problemlösung, alles Weitere.</p>
 
 <h2 id="einrichtung">Einrichtung</h2>
 
 <p>
-    Schritt 1 ist Pflicht, Schritt 2 lohnt sich. Ohne das Add-on hat Anki nichts,
-    womit dein iPhone reden kann. Die Bridge ist optional, aber der Unterschied
-    zwischen "läuft zu Hause" und "läuft überall".
+    Schritt 1 machst du einmal, dann läuft's zu Hause. Schritt 2 ist für unterwegs.
 </p>
 
 <div class="card">
-    <h3>Schritt 1: Add-on installieren</h3>
+    <h3>1. Add-on installieren</h3>
     <ol>
-        <li>
-            <a href="RemoteDeckConnect.ankiaddon" download>Add-on herunterladen</a>
-            (rund 70 KB)
-        </li>
-        <li>In Anki: <strong>Extras → Add-ons → Aus Datei installieren …</strong>,
-            dort die geladene Datei auswählen</li>
-        <li>Anki <strong>komplett beenden und neu starten</strong></li>
-        <li><strong>Extras → RemoteDeck verbinden …</strong> öffnen und den
-            angezeigten QR-Code mit der App scannen — das ist alles nötig</li>
+        <li><a href="RemoteDeckConnect.ankiaddon" download>Add-on herunterladen</a></li>
+        <li>In Anki: <strong>Extras → Add-ons → Aus Datei installieren …</strong>
+            und die Datei auswählen</li>
+        <li>Anki neu starten</li>
+        <li><strong>Extras → RemoteDeck verbinden …</strong>, QR-Code mit der App
+            scannen. Fertig.</li>
     </ol>
     <p class="meta">
-        Danach verbindet sich die App von selbst, jedes Mal. Keine Adresse
-        einzutragen, der Code gilt auch nach einem Netzwechsel. Das Add-on kann nur
-        aufdecken, bewerten, zurücknehmen — löschen oder ändern nicht.
+        Danach verbindet sich die App jedes Mal von selbst. Nichts einzutragen, auch
+        nicht nach Netzwechsel.
     </p>
 </div>
 
 <div class="card">
-    <h3>Schritt 2 (empfohlen): Bridge für unterwegs</h3>
+    <h3>2. Bridge für unterwegs (optional)</h3>
     <p>
-        WLAN in Uni, Bibliothek oder Café blockiert oft die Verbindung zwischen
-        Handy und Laptop. Die Bridge löst das über Bluetooth statt WLAN.
+        Uni-WLAN blockiert oft die Verbindung zwischen Handy und Laptop. Die Bridge
+        nutzt stattdessen Bluetooth.
     </p>
     <ol>
-        <li><a href="RemoteDeckBridge.dmg" download>RemoteDeck Bridge herunterladen</a></li>
-        <li>Geöffnete Datei in den Ordner <strong>Programme</strong> ziehen</li>
-        <li>Öffnen und Bluetooth erlauben</li>
+        <li><a href="RemoteDeckBridge.dmg" download>Bridge herunterladen</a></li>
+        <li>In den Ordner <strong>Programme</strong> ziehen</li>
+        <li>Öffnen, Bluetooth erlauben</li>
     </ol>
     <p class="meta">
-        Läuft dann unsichtbar im Hintergrund, kleines Symbol oben in der Menüleiste.
-        Keine Warnmeldung beim Öffnen, das Programm ist von Apple geprüft.
+        Läuft ab dann im Hintergrund mit, kleines Symbol in der Menüleiste.
     </p>
 </div>
 
 <div class="card">
-    <h3>Unter Windows</h3>
-    <p>Das Add-on läuft auch dort. Zwei Dinge fehlen:</p>
+    <h3>Windows</h3>
+    <p>Add-on läuft auch da. Fehlt nur:</p>
     <ul>
-        <li><strong>Keine automatische Erkennung.</strong> Die App sucht dann selbst
-            im Netz — dauert etwas länger.</li>
-        <li><strong>Keine Bridge.</strong> Gibt's nur für macOS.</li>
+        <li>Automatische Erkennung — sucht dann selbst, dauert etwas</li>
+        <li>Die Bridge — gibt's nur für Mac</li>
     </ul>
-    <p class="meta">
-        Im heimischen WLAN merkst du davon nichts. Der Unterschied zeigt sich nur
-        unterwegs.
-    </p>
+    <p class="meta">Zu Hause im WLAN macht das keinen Unterschied.</p>
 </div>
 
 <div class="card">
-    <h3>Alternative zu Schritt 1: AnkiConnect</h3>
+    <h3>Alternative: AnkiConnect</h3>
     <p>
-        Nur wenn du AnkiConnect ohnehin schon nutzt. Länger einzurichten, und zwei
-        Nachteile: keine Bridge, und das iPhone merkt nicht, was gerade am Rechner
-        passiert.
+        Nur wenn du AnkiConnect schon nutzt. Etwas umständlicher, und die Bridge
+        funktioniert damit nicht.
     </p>
     <ol>
         <li>In Anki: <strong>Extras → Add-ons → Erweiterungen herunterladen …</strong></li>
@@ -98,102 +86,75 @@
     </p>
 </div>
 
-<h2>Wenn die Verbindung nicht klappt</h2>
+<h2>Verbindung klappt nicht?</h2>
 
 <div class="card">
-    <h3>Die Firewall blockiert Anki</h3>
+    <h3>Firewall blockiert Anki</h3>
     <p>
-        Der häufigste Grund. macOS fragt beim ersten Verbindungsversuch, ob Anki
-        Verbindungen annehmen darf. Wer ablehnt, findet den Fehler danach nirgends —
-        die Einstellungen sehen ja richtig aus.
+        macOS fragt beim ersten Mal, ob Anki Verbindungen annehmen darf. Wenn du
+        das aus Versehen abgelehnt hast: <em>Systemeinstellungen → Netzwerk →
+        Firewall → Optionen</em>, Anki auf "Eingehende Verbindungen erlauben"
+        stellen.
     </p>
+</div>
+
+<div class="card">
+    <h3>iPhone darf nicht ins Netzwerk</h3>
     <p>
-        Ändern unter <em>Systemeinstellungen → Netzwerk → Firewall → Optionen</em>.
-        Ankis Eintrag muss auf <em>Eingehende Verbindungen erlauben</em> stehen.
+        Check: <em>Einstellungen → Datenschutz &amp; Sicherheit → Lokales
+        Netzwerk</em>, RemoteDeck muss an sein.
+    </p>
+</div>
+
+<div class="card">
+    <h3>Uni-WLAN, Café, Bibliothek</h3>
+    <p>
+        Solche Netze trennen Geräte oft voneinander. Die
+        <a href="#einrichtung">Bridge</a> löst das über Bluetooth.
     </p>
     <p class="meta">
-        Am Rechner selbst merkt man nichts davon — nur andere Geräte kommen nicht durch.
+        Der persönliche Hotspot hilft meistens nicht, viele Anbieter trennen auch da.
     </p>
 </div>
 
 <div class="card">
-    <h3>Das iPhone darf nicht ins lokale Netz</h3>
-    <p>
-        iOS fragt einmal, ob RemoteDeck ins lokale Netzwerk darf. Bei Ablehnung
-        schlägt jede Verbindung fehl — sieht aus wie ein ausgeschalteter Rechner.
-    </p>
-    <p>
-        Ändern unter <em>Einstellungen → Datenschutz &amp; Sicherheit → Lokales
-        Netzwerk</em>, RemoteDeck einschalten.
-    </p>
-</div>
-
-<div class="card">
-    <h3>Öffentliches WLAN in Uni, Bibliothek oder Café</h3>
-    <p>
-        Solche Netze trennen Geräte oft voneinander. Dann finden iPhone und Rechner
-        sich nicht, egal wie du alles eingestellt hast.
-    </p>
-    <p>
-        Zuverlässige Lösung: die <a href="#einrichtung">Bridge</a> weiter oben. Läuft
-        über Bluetooth statt WLAN, springt automatisch ein.
-    </p>
-    <p class="meta">
-        Der <strong>persönliche Hotspot</strong> hilft oft nicht — viele Mobilfunkanbieter
-        trennen die Geräte auch dort. Als Notlösung versuchen, aber nicht verlassen.
-    </p>
-</div>
-
-<div class="card">
-    <h3>Anki reagiert nicht mehr</h3>
-    <p>
-        Meist ein offenes Fenster in Anki, das auf Eingabe wartet. Dialoge schließen,
-        im Zweifel Anki neu starten.
-    </p>
+    <h3>Anki reagiert nicht</h3>
+    <p>Meist ein offenes Fenster, das auf Eingabe wartet. Schließen, notfalls Anki neu starten.</p>
 </div>
 
 <div class="card">
     <h3>Rechner wird nicht gefunden</h3>
     <ol>
         <li>Anki neu starten</li>
-        <li>Beide Geräte kurz in den Flugmodus, dann zurück</li>
-        <li>In der App unter <em>Einstellungen → Letzter Verbindungsversuch</em> nachsehen,
-            was probiert wurde</li>
-        <li>Hilft nichts, liegt's am Netz — dann hilft die <a href="#einrichtung">Bridge</a></li>
+        <li>Flugmodus an und aus, auf beiden Geräten</li>
+        <li>In der App unter <em>Einstellungen → Letzter Verbindungsversuch</em> schauen</li>
+        <li>Liegt's am Netz: <a href="#einrichtung">Bridge</a> installieren</li>
     </ol>
     <p class="meta">
-        Für Support-Anfragen: Text unter <em>Letzter Verbindungsversuch</em> kopieren
-        und mitschicken.
+        Für Support-Anfragen den Text unter <em>Letzter Verbindungsversuch</em>
+        mitschicken.
     </p>
 </div>
 
-<h2>Sicherheit in fremden Netzen</h2>
+<h2>Sicherheit</h2>
 
 <p>
-    <strong>Mit RemoteDeck Connect musst du nichts tun.</strong> Das Add-on erzeugt
-    selbst einen Schlüssel und weist alles andere ab. Der Schlüssel steckt im
-    QR-Code, Scannen reicht.
+    <strong>RemoteDeck Connect:</strong> nichts zu tun, der Schlüssel im QR-Code
+    schützt automatisch.
 </p>
 <p>
-    <strong>Mit AnkiConnect schon.</strong> Es nimmt sonst Befehle von jedem Gerät
-    im Netz an. Zu Hause unproblematisch, unterwegs solltest du einen Schlüssel
-    setzen:
+    <strong>AnkiConnect:</strong> ohne Schlüssel offen für jedes Gerät im Netz.
+    Für unterwegs setzen:
 </p>
 <ol>
-    <li>In AnkiConnect bei <code>apiKey</code> ein Passwort eintragen, Anki neu
-        starten</li>
-    <li>Denselben Wert in RemoteDeck unter <em>Einstellungen → Schlüssel</em>
-        eintragen</li>
+    <li>In AnkiConnect bei <code>apiKey</code> ein Passwort eintragen, neu starten</li>
+    <li>Gleicher Wert in RemoteDeck unter <em>Einstellungen → Schlüssel</em></li>
 </ol>
-<p class="meta">
-    Über die Bridge stellt sich die Frage nicht — Bluetooth verbindet direkt, ohne
-    Netz dazwischen.
-</p>
 
 <h2>Quelltext und Lizenz</h2>
 <p>
-    Add-on und Bridge sind freie Software, Lizenz
-    <a href="LICENSE">AGPL-3.0</a> — dieselbe wie Anki. Quelltext:
+    Add-on und Bridge: freie Software, <a href="LICENSE">AGPL-3.0</a>, wie Anki
+    selbst.
 </p>
 <ul>
     <li><a href="https://github.com/MisterLG/remotedeck-legal/tree/main/source/anki-addon">Add-on</a>
@@ -207,11 +168,9 @@
     (BSD, © Lars Heuer).
 </p>
 
-<h2>Noch Fragen?</h2>
+<h2>Fragen?</h2>
 <p>
-    Schreib an <a href="mailto:stadien.epsilon.9i@icloud.com">stadien.epsilon.9i@icloud.com</a>.
-    Bei Verbindungsproblemen hilft der Text unter <em>Einstellungen → Letzter
-    Verbindungsversuch</em> — einfach mitschicken.
+    <a href="mailto:stadien.epsilon.9i@icloud.com">stadien.epsilon.9i@icloud.com</a>
 </p>
 
 <nav class="footer">
