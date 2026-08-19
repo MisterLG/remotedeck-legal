@@ -40,10 +40,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(.separator())
         menu.addItem(NSMenuItem(title: "Hilfe im Netz …",
                                 action: #selector(openHelp), keyEquivalent: ""))
-        menu.addItem(NSMenuItem(title: "Beenden",
-                                action: #selector(NSApplication.terminate(_:)),
-                                keyEquivalent: "q"))
-        menu.items.forEach { $0.target = self }
+
+        let quitItem = NSMenuItem(title: "Beenden",
+                                  action: #selector(NSApplication.terminate(_:)),
+                                  keyEquivalent: "q")
+        // Zeigt auf NSApp, nicht auf self: `terminate(_:)` ist eine
+        // NSApplication-Methode. Stand das Ziel auf self, verwarf macOS den
+        // Klick lautlos — der Eintrag wirkte inaktiv, ließ sich aber nicht
+        // auslösen.
+        quitItem.target = NSApp
+        menu.addItem(quitItem)
+
+        // Nur der Hilfe-Eintrag braucht ein eigenes Ziel; „Beenden“ hat seins
+        // bereits (oben), Trenner und Titelzeilen haben ohnehin keine Aktion.
+        menu.item(withTitle: "Hilfe im Netz …")?.target = self
         item.menu = menu
         statusItem = item
     }
