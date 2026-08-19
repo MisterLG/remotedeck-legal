@@ -182,8 +182,17 @@ class PairingDialog(QDialog):
         intro.setWordWrap(True)
         layout.addWidget(intro)
 
+        # Schlägt das Zeichnen fehl, bleibt das Fenster trotzdem brauchbar:
+        # Darunter stehen dieselben Angaben im Klartext. Ein Absturz hier
+        # nähme dem Nutzer auch diesen Ausweg — und zwar mit einer
+        # Fehlermeldung statt eines Fensters.
         qr = QLabel()
-        qr.setPixmap(_qr_pixmap(self._url))
+        try:
+            qr.setPixmap(_qr_pixmap(self._url))
+        except Exception:
+            qr.setText("QR-Code lässt sich nicht anzeigen —\n"
+                       "bitte die Angaben unten von Hand eintragen.")
+            qr.setStyleSheet("color: gray;")
         qr.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(qr)
 
@@ -218,6 +227,24 @@ class PairingDialog(QDialog):
         self._refresh_status()
 
         self._token = token
+
+    def closeEvent(self, event):
+        """Hält den Zeitgeber an.
+
+        Ohne das lief er weiter, auch wenn das Fenster längst zu war: Der
+        Dialog hängt als Kind am Hauptfenster und wird nicht abgeräumt, also
+        tickte bei jedem erneuten Öffnen ein weiterer Zeitgeber mit — einmal
+        pro Sekunde, für den Rest der Sitzung.
+        """
+        self._timer.stop()
+        super().closeEvent(event)
+
+    def showEvent(self, event):
+        # Beim Wiederöffnen desselben Fensters muss er wieder anlaufen.
+        super().showEvent(event)
+        if not self._timer.isActive():
+            self._timer.start(1000)
+        self._refresh_status()
 
     def _refresh_status(self):
         seen = server_module.last_seen()
@@ -299,6 +326,11 @@ def _start_bridge():
 
 def _start():
     global _server
+
+    # Ein bereits laufender Server wird zuerst abgeräumt. Ohne das liefe der
+    # zweite Start beim Profilwechsel in einen belegten Port.
+    _stop()
+
     config = _load_config()
     _server = RemoteDeckServer(config["token"], config["port"])
     try:
@@ -306,6 +338,13 @@ def _start():
     except OSError as error:
         tooltip("RemoteDeck: Port %d belegt (%s)" % (config["port"], error))
     _start_bridge()
+
+
+def _stop():
+    global _server
+    if _server is not None:
+        _server.stop()
+        _server = None
 
 
 def _install_menu():
@@ -316,9 +355,14 @@ def _install_menu():
 
 def setup():
     _install_menu()
-    aqt.gui_hooks.main_window_did_init.append(_start)
-    aqt.gui_hooks.profile_will_close.append(
-        lambda: _server and _server.stop())
+    # Beide Haken gehören zum selben Lebenszyklus — das ist der Kern.
+    # Vorher hing der Start an `main_window_did_init`, das genau einmal beim
+    # Programmstart feuert, das Ende aber an `profile_will_close`, das bei
+    # jedem Profilwechsel feuert. Wer das Profil wechselte, hatte danach einen
+    # gestoppten Server, der nie wieder anlief: Die Fernbedienung war tot bis
+    # zum Neustart von Anki, ohne dass irgendwo etwas darauf hindeutete.
+    aqt.gui_hooks.profile_did_open.append(_start)
+    aqt.gui_hooks.profile_will_close.append(_stop)
 
 
 setup()

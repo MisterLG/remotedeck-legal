@@ -61,22 +61,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(.separator())
         menu.addItem(NSMenuItem(title: "Zustand wird geprüft …", action: nil, keyEquivalent: ""))
         menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: "Hilfe im Netz …",
-                                action: #selector(openHelp), keyEquivalent: ""))
+        // Jeder Eintrag bekommt sein Ziel direkt beim Anlegen, nie über einen
+        // Rundruf an alle und nie über die Suche nach seinem Titel. Beides
+        // ging hier schon schief: Ein pauschales Ziel für alle Einträge ließ
+        // „Beenden“ ins Leere zeigen, woraufhin macOS es stumm ausgraute. Eine
+        // Suche nach dem Titel wäre derselbe Fehler in Grün — ein Tippfehler
+        // im Text, und der Eintrag ist wieder tot, ohne dass es auffällt.
+        let helpItem = NSMenuItem(title: "Hilfe im Netz …",
+                                  action: #selector(openHelp), keyEquivalent: "")
+        helpItem.target = self
+        menu.addItem(helpItem)
 
+        // `terminate(_:)` gehört NSApplication — dort muss das Ziel hinzeigen.
         let quitItem = NSMenuItem(title: "Beenden",
                                   action: #selector(NSApplication.terminate(_:)),
                                   keyEquivalent: "q")
-        // Zeigt auf NSApp, nicht auf self: `terminate(_:)` ist eine
-        // NSApplication-Methode. Stand das Ziel auf self, verwarf macOS den
-        // Klick lautlos — der Eintrag wirkte inaktiv, ließ sich aber nicht
-        // auslösen.
         quitItem.target = NSApp
         menu.addItem(quitItem)
 
-        // Nur der Hilfe-Eintrag braucht ein eigenes Ziel; „Beenden“ hat seins
-        // bereits (oben), Trenner und Titelzeilen haben ohnehin keine Aktion.
-        menu.item(withTitle: "Hilfe im Netz …")?.target = self
         item.menu = menu
         statusItem = item
     }
