@@ -265,6 +265,38 @@ def show_pairing():
 
 # ------------------------------------------------------------------- Aufbau
 
+#: Wo „RemoteDeck Bridge“ liegt, wenn sie installiert ist.
+BRIDGE_PATH = "/Applications/RemoteDeck Bridge.app"
+#: Kennung des Brücken-Programms, um es wiederzuerkennen.
+BRIDGE_BUNDLE_ID = "com.lukasgatzen.remotedeck.bridge"
+
+
+def _start_bridge():
+    """Startet die Bluetooth-Brücke mit, falls sie installiert ist.
+
+    Damit muss niemand daran denken: Anki auf, Brücke läuft; Anki zu, Brücke
+    ist weg (darum kümmert sie sich selbst). Wer sie nicht installiert hat,
+    merkt von alldem nichts — der Weg übers WLAN braucht sie nicht.
+
+    Absichtlich ohne Rückmeldung bei Fehlschlag: Die Brücke ist Zubehör. Wenn
+    sie nicht startet, funktioniert Anki weiter, und eine Fehlermeldung beim
+    Programmstart wäre lästiger als der ausbleibende Zusatzweg.
+    """
+    import platform
+    import subprocess
+
+    if platform.system() != "Darwin" or not os.path.isdir(BRIDGE_PATH):
+        return
+    try:
+        # `open -g` bringt sie im Hintergrund hoch, ohne Anki den Fokus zu
+        # nehmen. Läuft sie schon, holt derselbe Aufruf sie nur nach vorn —
+        # ein zweites Exemplar entsteht nicht.
+        subprocess.Popen(["open", "-g", "-b", BRIDGE_BUNDLE_ID],
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception:
+        pass
+
+
 def _start():
     global _server
     config = _load_config()
@@ -273,6 +305,7 @@ def _start():
         _server.start()
     except OSError as error:
         tooltip("RemoteDeck: Port %d belegt (%s)" % (config["port"], error))
+    _start_bridge()
 
 
 def _install_menu():

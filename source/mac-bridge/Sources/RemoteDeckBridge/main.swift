@@ -20,12 +20,35 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         setUpMenu()
+        followAnki()
 
         bridge.onStatusChange = { [weak self] status in
             DispatchQueue.main.async { self?.render(status) }
         }
         bridge.start()
         render(bridge.status)
+    }
+
+    /// Anki-Bündelkennung. Das Programm heißt nach außen „Anki“, meldet sich
+    /// aber als Starter — der eigentliche Anki-Prozess läuft darin.
+    private static let ankiBundleID = "net.ankiweb.launcher"
+
+    /// Beendet sich mit Anki.
+    ///
+    /// Ohne Anki hat die Brücke nichts weiterzureichen; sie dann noch in der
+    /// Menüleiste stehen zu lassen, wäre nur ein Programm, das man von Hand
+    /// wegräumen muss. Läuft Anki beim Start gar nicht, bleibt die Brücke
+    /// trotzdem stehen — sonst wäre sie sofort wieder weg, wenn jemand sie
+    /// vor Anki öffnet.
+    private func followAnki() {
+        NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.didTerminateApplicationNotification,
+            object: nil, queue: .main
+        ) { note in
+            let app = note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+            guard app?.bundleIdentifier == Self.ankiBundleID else { return }
+            NSApp.terminate(nil)
+        }
     }
 
     private func setUpMenu() {
