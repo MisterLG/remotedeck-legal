@@ -37,6 +37,19 @@ if [ -z "$IDENTITY" ]; then
 fi
 echo "    $IDENTITY"
 
+echo "==> App-Gerüst aus der Vorlage aufbauen"
+# Frisch aus AppTemplate/ statt auf einen vorhandenen build-Ordner zu
+# hoffen: Der lag bisher nur lokal auf einem einzigen Rechner, weil
+# build/ komplett von Git ausgeschlossen ist (Build-Artefakt). Ohne
+# diesen Schritt lief das Skript auf jedem anderen Rechner ins Leere —
+# der cp weiter unten hätte kein Ziel gehabt.
+rm -rf "$APP"
+mkdir -p build
+cp -R "AppTemplate/${APP_NAME}.app" "$APP"
+# Nur dazu da, damit Git den sonst leeren MacOS-Ordner mitverfolgt —
+# gehört nicht mit ins ausgelieferte Paket.
+rm -f "$APP/Contents/MacOS/.gitkeep"
+
 echo "==> Bauen"
 swift build -c release >/dev/null
 cp .build/release/RemoteDeckBridge "$APP/Contents/MacOS/${APP_NAME}"
